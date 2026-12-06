@@ -262,7 +262,7 @@
     <div class="pase" id="pase" hidden>
       <p class="caps">Invitación para</p>
       <div class="script" id="paseFamilia"></div>
-      <p class="lugares-num">Hemos reservado <b id="pasePases"></b> <span id="paseTexto">lugares</span> en su honor</p>
+      <p class="lugares-num" id="paseLugares">Hemos reservado <b id="pasePases"></b> <span id="paseTexto">lugares</span> en su honor</p>
       <p class="previa" id="pasePrevia" hidden></p>
     </div>
     <p class="sinpase" id="sinpase" hidden>Para confirmar, abre el link personal que te enviaron por mensaje. Si no lo encuentras, pídelo a la familia de Karen.</p>
@@ -276,7 +276,7 @@
         <option value="No podrá asistir">No podremos asistir</option>
       </select>
       <div id="campoPersonas">
-        <label for="personas">¿Cuántos de sus lugares usarán?</label>
+        <label for="personas" id="etiquetaPersonas">¿Cuántos de sus lugares usarán?</label>
         <select id="personas" name="personas"></select>
         <p class="ayuda" id="ayudaPersonas"></p>
       </div>
@@ -430,6 +430,12 @@ function prepararFamilia(f){
   document.getElementById('paseTexto').textContent = f.pases === 1 ? 'lugar' : 'lugares';
   sel.innerHTML = '';
   for (let i = f.pases; i >= 1; i--) sel.add(new Option(i === 1 ? '1 persona' : i + ' personas', i));
+  if (f.abierto){ // link general para los amigos de Karen
+    document.getElementById('paseLugares').hidden = true;
+    document.getElementById('etiquetaPersonas').textContent = '¿Cuántos van, contándote a ti?';
+    document.getElementById('ayudaPersonas').textContent = 'Escribe tu nombre y apellido. Si después cambias de opinión, vuelve a este link y confirma con el mismo nombre.';
+    form.nombre.placeholder = 'Nombre y apellido';
+  }
   if (f.respuesta){
     const p = document.getElementById('pasePrevia');
     p.textContent = 'Su familia ya respondió (' + (f.respuesta === 'Sí asistirá' ? f.asistiran + ' asistirán' : 'no podrán asistir') + '). Si envían otra respuesta, reemplaza la anterior.';
@@ -446,7 +452,7 @@ document.getElementById('ayudaPersonas').textContent = '¿Aún no saben si van t
 function sinPase(){ document.getElementById('sinpase').hidden = false; }
 
 (async function iniciar(){
-  if (!FIESTA.urlConfirmaciones) return prepararFamilia(FIESTA.familiaEjemplo); // modo prueba
+  if (!FIESTA.urlConfirmaciones) return prepararFamilia(codigo === 'AMIGOS' ? { familia: 'Amigos de Karen', pases: 2, abierto: true } : FIESTA.familiaEjemplo); // modo prueba
   if (!codigo) return sinPase();
   try {
     const r = await fetch(FIESTA.urlConfirmaciones + '?c=' + encodeURIComponent(codigo));
@@ -493,7 +499,8 @@ function mostrarGracias(d){
     ? d.nombre + ', gracias por avisarnos. ¡Los vamos a extrañar!'
     : d.nombre + ', quedaron confirmados ' + d.personas + (d.personas == 1 ? ' lugar' : ' lugares') + '. ¡Los esperamos!';
   const cambiar = document.createElement('p');
-  cambiar.innerHTML = '<br><a href="#confirmar" style="color:var(--principal)">Cambiar respuesta</a>';
+  cambiar.innerHTML = '<br><a href="#confirmar" style="color:var(--principal)"></a>';
+  cambiar.querySelector('a').textContent = familia && familia.abierto ? 'Cambiar respuesta o confirmar a otra persona' : 'Cambiar respuesta';
   cambiar.querySelector('a').onclick = e => { e.preventDefault(); try{ localStorage.removeItem(clave); }catch(_){} gracias.hidden = true; form.hidden = false; };
   t.appendChild(cambiar);
 }
