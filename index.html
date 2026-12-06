@@ -455,7 +455,7 @@ function sinPase(){ document.getElementById('sinpase').hidden = false; }
   if (!FIESTA.urlConfirmaciones) return prepararFamilia(codigo === 'AMIGOS' ? { familia: 'Amigos de Karen', pases: 2, abierto: true } : FIESTA.familiaEjemplo); // modo prueba
   if (!codigo) return sinPase();
   try {
-    const r = await fetch(FIESTA.urlConfirmaciones + '?c=' + encodeURIComponent(codigo));
+    const r = await fetch(FIESTA.urlConfirmaciones + '?codigo=' + encodeURIComponent(codigo));
     const f = await r.json();
     f.ok ? prepararFamilia(f) : sinPase();
   } catch(e){ sinPase(); }
