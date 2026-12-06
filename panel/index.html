@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de invitados · XV Karen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fondo:#f6f0e4; --fondo-2:#e7dbc6; --principal:#6b4a32; --acento:#b08d57;
+    --texto:#2f2a25; --suave:#6f6b4e; --tarjeta:#fbf8f1; --linea:#e2d6c0;
+    --si:#4f6b3a; --si-fondo:#e6ecd9; --no:#9a4a35; --no-fondo:#f3dfd6; --pend:#8a7a5c; --pend-fondo:#efe7d6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--fondo);color:var(--texto);font-family:'Montserrat',system-ui,sans-serif;font-size:15px;line-height:1.45;min-height:100vh}
+  button,input{font:inherit;color:inherit}
+  .wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  header{text-align:center;padding:18px 0 8px}
+  header .script{font-family:'Great Vibes',cursive;font-size:2.6rem;color:var(--principal);line-height:1}
+  header p{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--acento);margin-top:6px}
+  .barra{display:flex;justify-content:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+  .btn{border:1px solid var(--principal);background:var(--principal);color:#fff;border-radius:999px;padding:9px 16px;font-size:.82rem;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .btn.claro{background:transparent;color:var(--principal)}
+  .btn.wa{background:#2f7d4f;border-color:#2f7d4f}
+  .btn.chico{padding:7px 12px;font-size:.78rem}
+  .btn:active{transform:scale(.97)}
+  .btn[disabled]{opacity:.5;cursor:default}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+  .stat{background:var(--tarjeta);border:1px solid var(--linea);border-radius:14px;padding:14px 10px;text-align:center}
+  .stat b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.2rem;line-height:1;color:var(--principal);font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:.7rem;color:var(--suave);margin-top:6px;text-transform:uppercase;letter-spacing:.08em}
+  .stat.principal{background:var(--principal);border-color:var(--principal)}
+  .stat.principal b,.stat.principal span{color:#fff}
+  .nota{font-size:.78rem;color:var(--suave);text-align:center;margin-top:-6px}
+
+  .amigos{background:var(--tarjeta);border:1px solid var(--acento);border-radius:14px;padding:16px;margin:18px 0}
+  .amigos h2{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--principal);font-weight:600}
+  .amigos p{font-size:.82rem;color:var(--suave);margin:2px 0 10px}
+  .link{font-size:.78rem;background:var(--fondo);border-radius:8px;padding:8px 10px;word-break:break-all;margin-bottom:10px;color:var(--texto)}
+  .acciones{display:flex;gap:8px;flex-wrap:wrap}
+
+  .filtros{position:sticky;top:0;background:var(--fondo);padding:10px 0;z-index:2}
+  .buscar{width:100%;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:11px 16px;font-size:.9rem}
+  .buscar:focus{outline:2px solid var(--acento);outline-offset:1px}
+  .chips{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{border:1px solid var(--linea);background:var(--tarjeta);border-radius:999px;padding:7px 13px;font-size:.78rem;cursor:pointer;white-space:nowrap}
+  .chip[aria-pressed="true"]{background:var(--principal);border-color:var(--principal);color:#fff}
+
+  .lista{display:grid;gap:10px;margin-top:6px}
+  .fam{background:var(--tarjeta);border:1px solid var(--linea);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start}
+  .fam h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--texto);line-height:1.2}
+  .fam .det{font-size:.8rem;color:var(--suave);grid-column:1/-1}
+  .fam .msg{font-size:.82rem;font-style:italic;color:var(--texto);grid-column:1/-1;background:var(--fondo);border-radius:8px;padding:6px 10px}
+  .fam .acciones{grid-column:1/-1;margin-top:4px}
+  .pill{font-size:.72rem;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .pill.si{background:var(--si-fondo);color:var(--si)}
+  .pill.no{background:var(--no-fondo);color:var(--no)}
+  .pill.pend{background:var(--pend-fondo);color:var(--pend)}
+  .vacio{text-align:center;color:var(--suave);padding:30px 0;font-size:.9rem}
+
+  .clave{max-width:380px;margin:12vh auto 0;background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:24px;text-align:center}
+  .clave h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--principal);margin-bottom:6px}
+  .clave p{font-size:.85rem;color:var(--suave);margin-bottom:14px}
+  .clave input{width:100%;border:1px solid var(--linea);border-radius:10px;padding:11px 12px;margin-bottom:12px;text-align:center;font-size:1rem}
+  .error{color:var(--no);font-size:.82rem;margin-top:10px;min-height:1.2em}
+  .aviso{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--texto);color:#fff;padding:10px 18px;border-radius:999px;font-size:.85rem;transition:transform .25s,opacity .25s;opacity:0;pointer-events:none;z-index:5}
+  .aviso.ver{transform:translateX(-50%) translateY(0);opacity:1}
+  .cargando{text-align:center;color:var(--suave);padding:40px 0}
+  .act{font-size:.72rem;color:var(--suave);text-align:center;margin-top:18px}
+
+  @media (max-width:560px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    header .script{font-size:2.2rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="script">XV Karen</div>
+    <p>Panel de invitados</p>
+  </header>
+
+  <form class="clave" id="pantallaClave" hidden>
+    <h2>Escribe la clave</h2>
+    <p>Esta página es solo para la familia de Karen.</p>
+    <input id="campoClave" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Clave" aria-label="Clave">
+    <button class="btn" type="submit">Entrar</button>
+    <div class="error" id="errorClave" role="status"></div>
+  </form>
+
+  <div id="cargando" class="cargando" hidden>Cargando la lista…</div>
+
+  <main id="panel" hidden>
+    <div class="barra">
+      <button class="btn claro" id="actualizar" type="button">↻ Actualizar</button>
+      <a class="btn claro" id="abrirHoja" target="_blank" rel="noopener">Abrir la hoja</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat principal"><b id="sPersonas">0</b><span>Personas confirmadas</span></div>
+      <div class="stat"><b id="sVan">0</b><span>Familias que van</span></div>
+      <div class="stat"><b id="sPend">0</b><span>Sin responder</span></div>
+      <div class="stat"><b id="sNo">0</b><span>No van</span></div>
+    </div>
+    <p class="nota" id="sLugares"></p>
+
+    <section class="amigos">
+      <h2>Link para los amigos de Karen</h2>
+      <p>Un solo link para todos sus amigos. Cada quien confirma con su nombre.</p>
+      <div class="link" id="linkAmigos"></div>
+      <div class="acciones">
+        <button class="btn chico" type="button" id="copiarAmigos">Copiar link</button>
+        <a class="btn chico wa" id="waAmigos" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      </div>
+    </section>
+
+    <div class="filtros">
+      <input class="buscar" id="buscar" type="search" placeholder="Buscar familia o persona" aria-label="Buscar">
+      <div class="chips" role="group" aria-label="Filtrar">
+        <button class="chip" type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button class="chip" type="button" data-f="si" aria-pressed="false">Sí van</button>
+        <button class="chip" type="button" data-f="pend" aria-pressed="false">Sin responder</button>
+        <button class="chip" type="button" data-f="no" aria-pressed="false">No van</button>
+        <button class="chip" type="button" data-f="amigos" aria-pressed="false">Amigos</button>
+      </div>
+    </div>
+
+    <div class="lista" id="lista"></div>
+    <p class="act" id="actualizado"></p>
+  </main>
+</div>
+<div class="aviso" id="aviso" role="status"></div>
+
+<script>
+const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbzr8DC0OXH3vmfkOd9FG0SKJF1c3B0HXQA922dMfqF3RjxsBbKKFcDCVeIrX86ELz55qQ/exec";
+const MENSAJE = "¡Hola! Te comparto la invitación a los XV años de Karen. Ahí puedes confirmar tu asistencia:";
+const KEY = 'xv-panel-clave';
+const $ = id => document.getElementById(id);
+let datos = null, filtro = 'todos';
+
+function leerClave(){
+  const h = decodeURIComponent(location.hash.slice(1)).trim();
+  if (h){ try{ localStorage.setItem(KEY, h); }catch(e){} history.replaceState(null, '', location.pathname); return h; }
+  try{ return localStorage.getItem(KEY) || ''; }catch(e){ return ''; }
+}
+
+async function cargar(clave, silencioso){
+  if (!silencioso){ $('cargando').hidden = false; $('pantallaClave').hidden = true; }
+  $('actualizar').disabled = true;
+  try{
+    const r = await fetch(URL_SCRIPT + '?panel=' + encodeURIComponent(clave));
+    const j = await r.json();
+    if (!j.ok){
+      try{ localStorage.removeItem(KEY); }catch(e){}
+      mostrarClave(j.error === 'clave' ? 'La clave no es correcta.' : 'No se pudo leer la lista.');
+      return;
+    }
+    datos = j; pintar();
+    $('cargando').hidden = true; $('panel').hidden = false;
+    $('actualizado').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-MX', {hour:'numeric', minute:'2-digit'});
+  }catch(e){
+    $('cargando').hidden = true;
+    if (datos){ avisar('No se pudo actualizar. Revisa tu conexión.'); }
+    else mostrarClave('No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.');
+  }finally{ $('actualizar').disabled = false; }
+}
+
+function mostrarClave(error){
+  $('cargando').hidden = true; $('panel').hidden = true; $('pantallaClave').hidden = false;
+  $('errorClave').textContent = error || '';
+  $('campoClave').focus();
+}
+
+const estado = f => f.respuesta === 'Sí asistirá' ? 'si' : f.respuesta ? 'no' : 'pend';
+const esAmigo = f => f.codigo === 'AMIGOS';
+const linkDe = f => datos.url + '/?f=' + f.codigo;
+function waUrl(link, tel){
+  const t = encodeURIComponent(MENSAJE + ' ' + link);
+  let n = String(tel || '').replace(/\D/g, '');
+  if (n.length === 10) n = '52' + n;
+  return n.length >= 11 ? 'https://wa.me/' + n + '?text=' + t : 'https://wa.me/?text=' + t;
+}
+function fecha(iso){
+  if (!iso) return '';
+  return new Date(iso).toLocaleString('es-MX', {day:'numeric', month:'short', hour:'numeric', minute:'2-digit'});
+}
+
+function pintar(){
+  const fs = datos.familias;
+  const invitados = fs.filter(f => !esAmigo(f));
+  $('sPersonas').textContent = fs.reduce((s, f) => s + (estado(f) === 'si' ? f.asistiran : 0), 0);
+  $('sVan').textContent = fs.filter(f => estado(f) === 'si').length;
+  $('sPend').textContent = invitados.filter(f => estado(f) === 'pend').length;
+  $('sNo').textContent = fs.filter(f => estado(f) === 'no').length;
+  const lugares = invitados.reduce((s, f) => s + f.lugares, 0);
+  const amigos = fs.filter(esAmigo).length;
+  $('sLugares').textContent = invitados.length + ' familias invitadas con ' + lugares + ' lugares' + (amigos ? ' · ' + amigos + (amigos === 1 ? ' amigo respondió' : ' amigos respondieron') : '');
+  $('linkAmigos').textContent = datos.amigos;
+  $('waAmigos').href = waUrl(datos.amigos);
+  $('abrirHoja').href = datos.hoja;
+
+  const q = $('buscar').value.trim().toLowerCase();
+  const lista = fs.filter(f => {
+    if (filtro === 'amigos' && !esAmigo(f)) return false;
+    if (['si','no','pend'].includes(filtro) && estado(f) !== filtro) return false;
+    return !q || (f.familia + ' ' + f.confirmo).toLowerCase().includes(q);
+  });
+  const cont = $('lista'); cont.innerHTML = '';
+  if (!lista.length){ cont.innerHTML = '<p class="vacio">No hay nadie en esta lista.</p>'; return; }
+  lista.forEach(f => {
+    const e = estado(f), d = document.createElement('article');
+    d.className = 'fam';
+    const h = document.createElement('h3'); h.textContent = f.familia.replace(/^Amigos de Karen: /, '');
+    const p = document.createElement('span'); p.className = 'pill ' + e;
+    p.textContent = e === 'si' ? (esAmigo(f) ? f.asistiran : f.asistiran + ' de ' + f.lugares) + (f.asistiran === 1 ? ' va' : ' van') : e === 'no' ? 'No van' : 'Sin responder';
+    const det = document.createElement('div'); det.className = 'det';
+    det.textContent = esAmigo(f)
+      ? 'Amigo de Karen · ' + fecha(f.fecha)
+      : e === 'pend' ? f.lugares + (f.lugares === 1 ? ' lugar' : ' lugares') : 'Respondió ' + f.confirmo + ' · ' + fecha(f.fecha);
+    d.append(h, p, det);
+    if (f.mensaje){ const m = document.createElement('div'); m.className = 'msg'; m.textContent = '“' + f.mensaje + '”'; d.append(m); }
+    if (!esAmigo(f) && f.codigo){
+      const a = document.createElement('div'); a.className = 'acciones';
+      const c = document.createElement('button'); c.className = 'btn chico claro'; c.type = 'button'; c.textContent = 'Copiar link';
+      c.onclick = () => copiar(linkDe(f));
+      const w = document.createElement('a'); w.className = 'btn chico wa'; w.target = '_blank'; w.rel = 'noopener';
+      w.textContent = 'Enviar por WhatsApp'; w.href = waUrl(linkDe(f), f.telefono);
+      a.append(c, w); d.append(a);
+    }
+    cont.append(d);
+  });
+}
+
+async function copiar(t){
+  try{ await navigator.clipboard.writeText(t); }
+  catch(e){ const x = document.createElement('textarea'); x.value = t; document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); }
+  avisar('Link copiado');
+}
+let tAviso;
+function avisar(t){ const a = $('aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove('ver'), 1800); }
+
+$('pantallaClave').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const c = $('campoClave').value.trim(); if (!c) return;
+  try{ localStorage.setItem(KEY, c); }catch(e){}
+  cargar(c);
+});
+$('actualizar').onclick = () => cargar(leerClave(), true);
+$('copiarAmigos').onclick = () => copiar(datos.amigos);
+$('buscar').addEventListener('input', () => datos && pintar());
+document.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+  filtro = b.dataset.f;
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+  pintar();
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && datos) cargar(leerClave(), true); });
+
+const clave = leerClave();
+clave ? cargar(clave) : mostrarClave();
+</script>
+</body>
+</html>
