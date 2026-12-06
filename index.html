@@ -41,6 +41,32 @@
   .hero .xv{font-family:'Cormorant Garamond',serif;font-size:clamp(4.5rem,18vw,8rem);color:var(--acento);line-height:1;font-weight:400;letter-spacing:.05em}
   .hero h1{font-size:clamp(3.4rem,14vw,7rem);color:var(--principal);line-height:1;margin:.12em 0 .1em}
   .hero .fecha{margin-top:14px;font-size:1.25rem}
+  /* Portada con foto */
+  .hero.foto{background:#2a1f17 url(fotos/foto-6768.jpg) center 22%/cover no-repeat;color:#fbf4e6;align-items:flex-end;padding-bottom:64px}
+  .hero.foto::before{border-color:rgba(251,244,230,.7)}
+  .hero.foto::after{border-color:rgba(251,244,230,.5)}
+  .hero.foto .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,22,15,.05) 0%,rgba(30,22,15,.12) 30%,rgba(30,22,15,.8) 62%,rgba(30,22,15,.9) 100%)}
+  .hero.foto .wrap{position:relative;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+  .hero.foto h1{color:#fff}
+  .hero.foto .xv{color:#e6c88f}
+  .hero.foto .bajar{color:#fbf4e6}
+  .hero.foto .orn::before,.hero.foto .orn::after{background:#e6c88f}
+  .hero.foto .orn svg{stroke:#e6c88f}
+  .hero.foto .orn svg circle{fill:#e6c88f}
+  .hero.foto{min-height:100svh;padding-bottom:48px}
+  .hero.foto .xv{font-size:clamp(3.6rem,15vw,6.5rem)}
+  @media (min-width:900px){.hero.foto{background-position:30% 22%;align-items:center;justify-content:flex-end;padding-right:7vw}
+    .hero.foto .velo{background:linear-gradient(270deg,rgba(30,22,15,.88) 0%,rgba(30,22,15,.65) 36%,rgba(30,22,15,.05) 68%)}
+    .hero.foto .wrap{margin:0;max-width:520px}}
+
+  /* Galería de dos fotos */
+  .galeria{padding:0 20px 72px;background:var(--fondo)}
+  .galeria .fila{max-width:820px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .galeria figure{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:6px;box-shadow:0 10px 30px rgba(58,46,38,.18)}
+  .galeria figure:nth-child(2){margin-top:48px}
+  .galeria img{width:100%;height:100%;object-fit:cover;display:block}
+  .galeria figure::after{content:"";position:absolute;inset:10px;border:1px solid rgba(251,244,230,.75);border-radius:3px;pointer-events:none}
+
   .bajar{display:inline-block;margin-top:40px;color:var(--principal);text-decoration:none;animation:flota 2s ease-in-out infinite}
   @keyframes flota{50%{transform:translateY(8px)}}
 
@@ -63,7 +89,7 @@
   .btn.inactivo{opacity:.55;pointer-events:none}
 
   /* Cuenta regresiva */
-  .cuenta{background:var(--principal);color:#fff}
+  .cuenta{background:linear-gradient(rgba(58,38,24,.6),rgba(58,38,24,.78)),#3a2618 url(fotos/foto-6764.jpg) center 40%/cover no-repeat;color:#fff;padding-top:110px;padding-bottom:110px}
   .cuenta .caps{color:#f1dcc0}
   .cuenta h2{font-size:clamp(2.6rem,9vw,3.6rem);color:#fff;margin:6px 0 24px}
   .reloj{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
@@ -159,7 +185,8 @@
 <audio id="audio" loop preload="auto"></audio>
 
 <!-- Portada -->
-<header class="hero">
+<header class="hero foto">
+  <div class="velo"></div>
   <div class="wrap">
     <p class="caps" data-c="lema"></p>
     <p class="caps" style="margin-top:22px">Mis</p>
@@ -185,6 +212,14 @@
     </div>
   </div>
 </section>
+
+<!-- Fotos -->
+<div class="galeria">
+  <div class="fila aparece">
+    <figure><img src="fotos/foto-6559.jpg" alt="Karen con su vestido en el rancho" loading="lazy"></figure>
+    <figure><img src="fotos/foto-6738.jpg" alt="Karen de espaldas con su vestido en el jardín" loading="lazy"></figure>
+  </div>
+</div>
 
 <!-- Cuenta regresiva -->
 <section class="cuenta">
