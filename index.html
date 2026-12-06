@@ -304,6 +304,7 @@
     <form id="formulario" novalidate hidden>
       <label for="nombre">Tu nombre</label>
       <input id="nombre" name="nombre" autocomplete="name" required maxlength="80" placeholder="Ej. María López">
+      <p class="ayuda" id="nombreAyuda" hidden></p>
       <label for="asiste">¿Nos acompañarán?</label>
       <select id="asiste" name="asiste">
         <option value="Sí asistirá">Sí, ahí estaremos</option>
@@ -344,7 +345,7 @@ const FIESTA = {
   lema: "Una quinceañera que llega a caballo",
   fecha: "2026-12-27T13:30:00-06:00",       // hora de la misa, hora del centro de México
   fechaTexto: "Domingo 27 de diciembre de 2026",
-  fechaLimite: "25 de diciembre",
+  fechaLimite: "13 de diciembre",
   mensaje: "Con la bendición de Dios y el amor de mi familia, llegaré a caballo a celebrar mis quince años. Nada me haría más feliz que compartir contigo este día tan especial.",
   versiculos: [
     { texto: "Yo te instruiré, yo te mostraré el camino que debes seguir; yo te daré consejos y velaré por ti.", cita: "Salmo 32:8" }
@@ -357,8 +358,8 @@ const FIESTA = {
   iglesiaMapa: "https://maps.app.goo.gl/3c4GEt5gbfdCaCpS7",
   salonNombre: "Rancho Los Camperos",
   salonHora: "3:00 pm",
-  salonDireccion: "",                     // PENDIENTE: dirección del rancho
-  salonMapa: "",                          // PENDIENTE: link de Google Maps del rancho
+  salonDireccion: "Santa María Atlihuetzian, Tlax.",
+  salonMapa: "https://www.google.com/maps/search/?api=1&query=19.380745,-98.159714",
   programa: [
     { hora: "1:30 pm", evento: "Misa" },
     { hora: "3:00 pm", evento: "Recepción" },
@@ -455,6 +456,7 @@ const sel = document.getElementById('personas'), gracias = document.getElementBy
 const codigo = (new URLSearchParams(location.search).get('f') || '').trim().toUpperCase();
 const clave = 'xv-confirmado-' + (codigo || 'ejemplo');
 let familia = null;
+let soloUno = false;
 
 function prepararFamilia(f){
   familia = f;
@@ -465,6 +467,11 @@ function prepararFamilia(f){
   for (let i = f.pases; i >= 1; i--) sel.add(new Option(i === 1 ? '1 persona' : i + ' personas', i));
   if (f.abierto){ // link general para los amigos de Karen
     document.getElementById('paseLugares').hidden = true;
+    f.pases = 1; sel.innerHTML = ''; sel.add(new Option('1 persona', 1));
+    soloUno = true; document.getElementById('campoPersonas').hidden = true;
+    document.querySelector('label[for=asiste]').textContent = '¿Me acompañarás?'; form.asiste.options[0].text = 'Sí, ahí estaré'; form.asiste.options[1].text = 'No podré asistir';
+    document.getElementById('nombreAyuda').textContent = 'Cada amigo confirma solo su propia asistencia (1 persona). Si después cambias de opinión, vuelve a este link y confirma con el mismo nombre.';
+    document.getElementById('nombreAyuda').hidden = false;
     document.getElementById('etiquetaPersonas').textContent = '¿Cuántos van, contándote a ti?';
     document.getElementById('ayudaPersonas').textContent = 'Escribe tu nombre y apellido. Si después cambias de opinión, vuelve a este link y confirma con el mismo nombre.';
     form.nombre.placeholder = 'Nombre y apellido';
@@ -485,7 +492,7 @@ document.getElementById('ayudaPersonas').textContent = '¿Aún no saben si van t
 function sinPase(){ document.getElementById('sinpase').hidden = false; }
 
 (async function iniciar(){
-  if (!FIESTA.urlConfirmaciones) return prepararFamilia(codigo === 'AMIGOS' ? { familia: 'Amigos de Karen', pases: 2, abierto: true } : FIESTA.familiaEjemplo); // modo prueba
+  if (!FIESTA.urlConfirmaciones) return prepararFamilia(codigo === 'AMIGOS' ? { familia: 'Amigos de Karen', pases: 1, abierto: true } : FIESTA.familiaEjemplo); // modo prueba
   if (!codigo) return sinPase();
   try {
     const r = await fetch(FIESTA.urlConfirmaciones + '?codigo=' + encodeURIComponent(codigo));
@@ -495,7 +502,7 @@ function sinPase(){ document.getElementById('sinpase').hidden = false; }
 })();
 
 form.asiste.addEventListener('change', () => {
-  document.getElementById('campoPersonas').hidden = form.asiste.value === 'No podrá asistir';
+  document.getElementById('campoPersonas').hidden = soloUno || form.asiste.value === 'No podrá asistir';
 });
 
 form.addEventListener('submit', async ev => {
@@ -533,7 +540,7 @@ function mostrarGracias(d){
     : d.nombre + ', quedaron confirmados ' + d.personas + (d.personas == 1 ? ' lugar' : ' lugares') + '. ¡Los esperamos!';
   const cambiar = document.createElement('p');
   cambiar.innerHTML = '<br><a href="#confirmar" style="color:var(--principal)"></a>';
-  cambiar.querySelector('a').textContent = familia && familia.abierto ? 'Cambiar respuesta o confirmar a otra persona' : 'Cambiar respuesta';
+  cambiar.querySelector('a').textContent = familia && familia.abierto ? 'Cambiar mi respuesta' : 'Cambiar respuesta';
   cambiar.querySelector('a').onclick = e => { e.preventDefault(); try{ localStorage.removeItem(clave); }catch(_){} gracias.hidden = true; form.hidden = false; };
   t.appendChild(cambiar);
 }
